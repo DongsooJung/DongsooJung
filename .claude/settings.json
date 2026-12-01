@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(bash scripts/verify.sh*)",
+      "Bash(./scripts/verify.sh*)",
+      "Bash(bash -n *)",
+      "Bash(git bundle verify *)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(jq *)"
+    ],
+    "deny": [
+      "Bash(./scripts/deploy-mirrors.sh*)",
+      "Bash(./scripts/sync-mirrors.sh*)",
+      "Bash(./consolidation/publish-all.sh*)",
+      "Bash(bash scripts/deploy-mirrors.sh*)",
+      "Bash(bash scripts/sync-mirrors.sh*)",
+      "Bash(bash consolidation/publish-all.sh*)",
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./**/.env)",
+      "Read(./**/.env.*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/guard-bash.sh",
+            "timeout": 10,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/check-edit.sh",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  }
+}

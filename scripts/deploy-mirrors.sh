@@ -14,7 +14,7 @@ fi
 
 is_protected_target() {
   case "$1" in
-    dongsoojung.github.io|stargate-main|stargate-blog-hub|stargateedu-shop)
+    dongsoojung.github.io|stargate-main|stargate-blog-hub|stargate-shop-redirect|stargateedu-shop)
       return 0
       ;;
     *)
